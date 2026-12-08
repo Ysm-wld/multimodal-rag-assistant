@@ -26,7 +26,8 @@ DOCS = [
 
 
 def pipeline(fake_embeddings, reply="ATP comes from mitochondria [1]."):
-    return RagPipeline(Settings(top_k=2), embeddings=fake_embeddings, llm=FakeLLM(reply))
+    s = Settings(top_k=2, reranker_model=None)
+    return RagPipeline(s, embeddings=fake_embeddings, llm=FakeLLM(reply))
 
 
 def test_answer_is_grounded_and_citations_point_at_retrieved_chunks(fake_embeddings):
@@ -55,7 +56,8 @@ def test_without_documents_it_is_plain_chat(fake_embeddings):
 
 def test_indexing_needs_no_api_key(fake_embeddings, monkeypatch):
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    p = RagPipeline(Settings(), embeddings=fake_embeddings)  # gemini backend, no key
+    s = Settings(reranker_model=None)  # gemini backend, no key
+    p = RagPipeline(s, embeddings=fake_embeddings)
     p.add_documents(DOCS)  # must not touch the LLM
     with pytest.raises(ConfigError, match="GOOGLE_API_KEY"):
         p.answer("q")

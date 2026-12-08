@@ -22,12 +22,12 @@ class Settings:
     llamacpp_url: str = "http://127.0.0.1:8080"
     temperature: float = 0.2
     max_tokens: int = 1024
-    # retrieval
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    chunk_size: int = 1000
-    chunk_overlap: int = 200
+    # retrieval: the configuration chosen by eval/retrieval_eval.py (see results/retrieval/)
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    chunk_size: int = 500
+    chunk_overlap: int = 100
     top_k: int = 4
-    reranker_model: str | None = None
+    reranker_model: str | None = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     rerank_candidates: int = 20
     # vision
     ollama_url: str = "http://127.0.0.1:11434"

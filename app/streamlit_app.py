@@ -13,7 +13,7 @@ from ragassist.config import ConfigError, Settings
 from ragassist.ingest import IngestError, fetch_arxiv, load_csv, load_pdf, load_text
 from ragassist.llm import LLMError
 from ragassist.pipeline import RagPipeline
-from ragassist.retrieval import SentenceTransformerEmbeddings
+from ragassist.retrieval import CrossEncoderReranker, SentenceTransformerEmbeddings
 from ragassist.speech import TranscriptionError, synthesize, transcribe
 from ragassist.vision import VisionError, ask_image
 
@@ -33,10 +33,18 @@ def get_embeddings(model_name: str):
     return SentenceTransformerEmbeddings(model_name)
 
 
+@st.cache_resource(show_spinner="Loading reranker...")
+def get_reranker(model_name: str | None):
+    return CrossEncoderReranker(model_name) if model_name else None
+
+
 def get_pipeline() -> RagPipeline:
+    # models are shared across sessions; each session gets its own document index
     if "pipeline" not in st.session_state:
         st.session_state.pipeline = RagPipeline(
-            SETTINGS, embeddings=get_embeddings(SETTINGS.embedding_model)
+            SETTINGS,
+            embeddings=get_embeddings(SETTINGS.embedding_model),
+            reranker=get_reranker(SETTINGS.reranker_model),
         )
     return st.session_state.pipeline
 

@@ -1,0 +1,11 @@
+{
+  "questions": 500,
+  "seed": 0,
+  "candidates": 20,
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "baseline": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    1000,
+    false
+  ]
+}
