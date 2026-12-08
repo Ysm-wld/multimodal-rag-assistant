@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# downloaded models and raw data (rebuilt by scripts)
+models/
+data/raw/
+
+# per-run evaluation artifacts (summaries in results/ are committed)
+runs/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
