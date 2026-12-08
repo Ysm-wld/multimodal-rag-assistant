@@ -79,7 +79,12 @@ def generation_figure() -> None:
                 ys.append(v)
                 lo.append(v - float(rows[s][f"{m}_lo"]))
                 hi.append(float(rows[s][f"{m}_hi"]) - v)
-        ax.bar(xs, ys, width, yerr=[lo, hi], capsize=3, label=s.replace("_", " "))
+        label = {
+            "closed_book": "closed book (no documents)",
+            "original": "original settings",
+            "best": "chosen settings",
+        }[s]
+        ax.bar(xs, ys, width, yerr=[lo, hi], capsize=3, label=label)
     ax.set_xticks([j + width * (len(setups) - 1) / 2 for j in range(len(metrics))])
     ax.set_xticklabels([label for _, label in metrics])
     ax.set_ylim(0, 1)

@@ -1,0 +1,4 @@
+setup,accuracy,accuracy_hi,accuracy_lo,citation_accuracy,citation_accuracy_hi,citation_accuracy_lo,citation_rate,citation_rate_hi,citation_rate_lo,correct_abstention,correct_abstention_hi,correct_abstention_lo,f1,f1_hi,f1_lo,false_abstention,false_abstention_hi,false_abstention_lo,gold_retrieved,gold_retrieved_hi,gold_retrieved_lo,n_answerable,n_unanswerable,seconds_per_answer
+closed_book,0.2833,0.4,0.1833,,,,,,,,,,0.0648,0.0939,0.0406,0.0167,0.05,0.0,,,,60,0,11.2197
+original,0.7833,0.8833,0.6833,0.9444,1.0,0.8704,0.9818,1.0,0.9455,0.5667,0.7333,0.3667,0.2217,0.2668,0.1807,0.0833,0.1667,0.0167,0.8667,0.95,0.7829,60,30,13.5029
+best,0.9,0.9667,0.8167,0.9661,1.0,0.9153,0.9833,1.0,0.9333,0.5,0.6667,0.3333,0.2724,0.3158,0.2323,0.0,0.0,0.0,0.9833,1.0,0.95,60,30,12.057
